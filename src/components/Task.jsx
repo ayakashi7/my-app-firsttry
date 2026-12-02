@@ -1,22 +1,17 @@
 import { useState } from "react";
+import { formatDistanceToNow } from "date-fns";
 
 export default function Task({
-  description,
+  title,
   completed,
   created,
   onDeleted,
   onToggleCompleted,
-  // onEditClick,
-  onUpdateDescription,
+  onUpdateTitle,
 }) {
   const [editing, setEditing] = useState(false);
-  const [value, setValue] = useState(description);
 
   let classNames = editing ? "editing" : completed ? "completed" : "";
-  // if (completed) classNames += "completed";
-
-  // if (editing) classNames += "editing";
-
   return (
     <li className={classNames}>
       <div className="view">
@@ -27,13 +22,15 @@ export default function Task({
           onChange={onToggleCompleted}
         />
         <label>
-          <span className="description">{description}</span>
-          <span className="created">{created}</span>
+          <span className="description">{title}</span>
+          <span className="created">{formatDistanceToNow(created)}</span>
         </label>
         {/* btn-editing */}
         <button
           className="icon icon-edit"
-          onClick={() => setEditing((prev) => !prev)}
+          onClick={() => {
+            setEditing((prev) => !prev);
+          }}
         ></button>
         {/* btn-deleted */}
         <button className="icon icon-destroy" onClick={onDeleted}></button>
@@ -42,12 +39,11 @@ export default function Task({
         <input
           type="text"
           className="edit"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
+          defaultValue={title}
           onKeyDown={(e) => {
             if (e.key === "Enter") setEditing((prev) => !prev);
-            if (value) {
-              onUpdateDescription(value); //rabotaet po enter
+            if (e.target.value) {
+              onUpdateTitle(e.target.value); //rabotaet po enter
             }
           }}
         ></input>

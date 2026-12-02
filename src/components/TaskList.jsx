@@ -5,23 +5,21 @@ export default function TaskList({
   onDeleted,
   onToggleCompleted,
   onEditClick,
-  onUpdateDescription,
+  onUpdateTitle,
 }) {
   return (
     <ul className="todo-list">
       {todos.map((item) => (
         <Task
           key={item.id}
-          description={item.description}
+          title={item.title}
           completed={item.completed}
           editing={item.editing}
           created={item.created}
           onDeleted={() => onDeleted(item.id)}
           onToggleCompleted={() => onToggleCompleted(item.id)}
           onEditClick={() => onEditClick(item.id)}
-          onUpdateDescription={(newText) =>
-            onUpdateDescription(item.id, newText)
-          }
+          onUpdateTitle={(newText) => onUpdateTitle(item.id, newText)}
         />
       ))}
     </ul>
