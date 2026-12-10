@@ -6,10 +6,10 @@ import { tecSto } from "./components/TaskLyrics";
 
 export default function App() {
   const [todos, setTodos] = useState(
-    tecSto.map((task) => {
-      task.created = new Date();
-      return task;
-    }),
+    tecSto.map((task) => ({
+      ...task,
+      created: new Date(),
+    })),
   );
   const [filter, setFilter] = useState("all");
   // udalit zadachu po idishke
@@ -55,7 +55,7 @@ export default function App() {
       id: Date.now(),
       title: text,
       completed: false,
-      created: Date.now(),
+      created: new Date(),
     };
     setTodos((prev) => [...prev, newTask]);
   };

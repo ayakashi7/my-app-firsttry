@@ -12,7 +12,7 @@ export default function TasksFilter({ filter, onFilterChange }) {
       <li>
         <button
           className={filter === "active" ? "selected" : ""}
-          onClick={() => onFilterChange("all")}
+          onClick={() => onFilterChange("active")}
         >
           Active
         </button>

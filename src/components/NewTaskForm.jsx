@@ -3,7 +3,7 @@ import { useState } from "react";
 export default function NewTaskForm({ onAddTask }) {
   const [title, setTitle] = useState("");
   const handleKeyDown = (e) => {
-    // Реагируем только на Enter и только если после обрезки пробелов текст не пустой
+    // enter click
     if (e.key === "Enter" && title.trim()) {
       onAddTask(title.trim());
       setTitle("");

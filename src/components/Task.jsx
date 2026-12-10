@@ -2,16 +2,24 @@ import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
 
 export default function Task({
-  title,
-  completed,
+  title = "",
+  completed = false,
   created,
-  onDeleted,
-  onToggleCompleted,
-  onUpdateTitle,
+  onDeleted = () => {},
+  onToggleCompleted = () => {},
+  onUpdateTitle = () => {},
 }) {
   const [editing, setEditing] = useState(false);
 
   let classNames = editing ? "editing" : completed ? "completed" : "";
+  // show time "x minetes ago"
+  const createdLabel = created
+    ? formatDistanceToNow(created, {
+        addSuffix: true,
+        includeSeconds: true,
+      })
+    : "";
+
   return (
     <li className={classNames}>
       <div className="view">
@@ -23,7 +31,7 @@ export default function Task({
         />
         <label>
           <span className="description">{title}</span>
-          <span className="created">{formatDistanceToNow(created)}</span>
+          <span className="created">{createdLabel}</span>
         </label>
         {/* btn-editing */}
         <button
